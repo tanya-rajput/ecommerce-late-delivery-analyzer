@@ -27,7 +27,6 @@ An end-to-end **SQL + Python + Plotly + Streamlit** analytics product built with
 - [Security, Reliability & Honest Limitations](#security-reliability--honest-limitations)
 - [Key Definitions](#key-definitions)
 - [Deploy to Streamlit Community Cloud](#deploy-to-streamlit-community-cloud)
-- [10 Interview Questions You Can Answer](#10-interview-questions-you-can-answer)
 - [Data Attribution](#data-attribution)
 
 ---
@@ -318,21 +317,6 @@ flowchart TB
 1. Push the repository (includes `data/processed/delivery.db` at `34.9 MB`; excludes `data/raw/`, `.env`, `.venv/`, and `logs/`).
 2. In Streamlit Community Cloud, create an app pointing to main file `app/streamlit_app.py`.
 3. *(Optional)* Add `GEMINI_API_KEY` and `GEMINI_MODEL` in **Secrets** *(note: public visitors share your API quota despite the 5-call/session limit — leave blank to safely serve rule-based briefs).*
-
----
-
-## 10 Interview Questions You Can Answer
-
-1. **What counts as late?** Delivered on a calendar day after the promised date.
-2. **Why compare dates instead of timestamps?** Promised dates are stored at midnight, so same-day deliveries would falsely appear late.
-3. **How did you prevent double counting?** Aggregated items and picked the latest review per order *before* joining onto `order_facts`, plus `DISTINCT` on `order_links`.
-4. **Why `LEFT JOIN` instead of `INNER JOIN`?** Orders missing items or reviews must still count in delivery performance.
-5. **Why show both average and median delay?** Extreme delays (like `188` days) pull the mean sharply above a typical late order (`7.0` days).
-6. **How do you use `ROW_NUMBER()`?** Ranks reviews per order (latest first) and orders per customer (`customer_unique_id` first order for repeat-buyer tracking).
-7. **Why enforce a minimum order count (`30`)?** One late order out of one is `100%`, which severely distorts operational rankings.
-8. **Does lateness cause bad reviews and fewer repeat orders?** The data shows strong associations (`−2.02★`, `−0.6 pp` repeat rate); proving causation needs controlled experiments.
-9. **How do you harden a Streamlit + SQLite + LLM app?** Parameterized `?` queries, `html.escape()` XSS protection, CSV formula escaping, read-only DB connections, atomic `.tmp` builds, and totals-only LLM prompts with digit verification.
-10. **How would you extend this multi-country?** Swap or register regional GeoJSON boundaries and CSV ingestion adapters in `src/config.py` — the cockpit UI, SQL fact model, and tests stay unchanged.
 
 ---
 
