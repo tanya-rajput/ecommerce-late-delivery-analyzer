@@ -17,7 +17,7 @@ def sidebar_filters(options):
     """Draw the branded header and filters once in the entry script so they persist across pages."""
     theme.sidebar_brand()
     side = st.sidebar
-    side.markdown("### Control Filters")
+    side.markdown("##### Control Filters")
     filters = {}
     if options["first"] and options["last"]:
         first = dt.date.fromisoformat(options["first"])

@@ -28,7 +28,8 @@ BRAZIL_STATE_NAMES = {
     "RO": "Rondônia", "RR": "Roraima", "SC": "Santa Catarina", "SP": "São Paulo",
     "SE": "Sergipe", "TO": "Tocantins", "Unknown": "Unknown",
 }
-CREDIT = "Data: Brazilian E-Commerce Public Dataset by Olist (CC BY-NC-SA 4.0), non-commercial use only."
+STATE_NAMES = BRAZIL_STATE_NAMES
+CREDIT = "Data: E-Commerce Delivery Public Dataset (CC BY-NC-SA 4.0), non-commercial use only."
 
 # table name -> (file name, required columns, primary key)
 TABLES = {

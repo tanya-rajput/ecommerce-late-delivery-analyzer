@@ -15,7 +15,14 @@ def fmt(value, kind="number"):
 
 
 def kpis(results):
-    row = results["kpis"].iloc[0].to_dict()
+    kpi_df = results["kpis"]
+    if kpi_df.empty:
+        return {
+            "orders": 0, "on_time_pct": None, "late_pct": None,
+            "late_orders": 0, "avg_delay": None, "late_value": None,
+            "late_freight": None, "median_delay": None,
+        }
+    row = kpi_df.iloc[0].to_dict()
     days = results["late_days"]["days_late"]
     row["median_delay"] = None if days.empty else float(days.median())
     return row
@@ -25,10 +32,34 @@ def fill_months(monthly):
     """Show months with no orders as gaps."""
     if monthly.empty:
         return monthly
-    months = pd.period_range(monthly["month"].min(), monthly["month"].max(), freq="M").astype(str)
-    out = monthly.set_index("month").reindex(months).rename_axis("month").reset_index()
+    valid = monthly.dropna(subset=["month"])
+    if valid.empty:
+        return monthly
+    months = pd.period_range(valid["month"].min(), valid["month"].max(), freq="M").astype(str)
+    out = valid.set_index("month").reindex(months).rename_axis("month").reset_index()
     out["orders"] = out["orders"].fillna(0)
+    if "late_orders" in out.columns:
+        out["late_orders"] = out["late_orders"].fillna(0)
     return out
+
+
+def disambiguate_labels(values, prefix_len=8):
+    """Shorten IDs to prefix_len chars, appending (1), (2), ... when distinct IDs share a prefix."""
+    items = ["Unknown" if v is None or pd.isna(v) else str(v) for v in values]
+    prefix_to_ids = {}
+    for item in items:
+        base = item[:prefix_len] if len(item) > prefix_len else item
+        group = prefix_to_ids.setdefault(base, [])
+        if item not in group:
+            group.append(item)
+    mapping = {}
+    for base, group in prefix_to_ids.items():
+        if len(group) == 1:
+            mapping[group[0]] = base
+        else:
+            for idx, item in enumerate(group, 1):
+                mapping[item] = f"{base} ({idx})"
+    return [mapping[item] for item in items]
 
 
 def recommendations(results):
@@ -199,7 +230,7 @@ def executive_report_md(results, incomplete=None, summary_text=None, summary_not
     lines += [
         "",
         "## Caveats",
-        "- Patterns show links in historical data (Olist Brazil, 2016–2018), not proven causes.",
+        "- Patterns show links in historical delivery data, not proven causes.",
         "- Order value affected is item price on late orders, not money lost.",
         "- Always verify numbers before sharing externally.",
         "",
