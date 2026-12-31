@@ -6,7 +6,6 @@
 ![Streamlit](https://img.shields.io/badge/UI-Streamlit-0B0D10?logo=streamlit&logoColor=E5534B)
 ![Plotly](https://img.shields.io/badge/Charts-Plotly-0B0D10?logo=plotly&logoColor=3FB950)
 ![Tests Passed](https://img.shields.io/badge/pytest-178%20passing-3FB950)
-![License](https://img.shields.io/badge/Code%20License-MIT-58A6FF)
 
 > **Turn messy multi-table order logs into a real operational Control Tower.**  
 > Find out *how often* orders arrive late, *where* delays actually build up, *how* they hurt customer satisfaction and retention, and *what* operations should fix first.
@@ -29,7 +28,7 @@ An end-to-end **SQL + Python + Plotly + Streamlit** analytics product built with
 - [Key Definitions](#key-definitions)
 - [Deploy to Streamlit Community Cloud](#deploy-to-streamlit-community-cloud)
 - [10 Interview Questions You Can Answer](#10-interview-questions-you-can-answer)
-- [License & Data Attribution](#license--data-attribution)
+- [Data Attribution](#data-attribution)
 
 ---
 
@@ -284,7 +283,6 @@ flowchart TB
 ├── tests/                      # 178 tests (baseline + edge cases + Control Tower)
 ├── .github/workflows/tests.yml # Automated CI on push & pull requests
 ├── .streamlit/config.toml      # Dark theme, minimal toolbar, telemetry off
-├── LICENSE                     # MIT (code) + data attribution note
 └── requirements.txt
 ```
 
@@ -338,7 +336,6 @@ flowchart TB
 
 ---
 
-## License & Data Attribution
+## Data Attribution
 
-- **Project Code:** Licensed under the [MIT License](LICENSE).
-- **Sample Database:** Derived from the [Brazilian E-Commerce Public Dataset by Olist](https://www.kaggle.com/datasets/olistbr/brazilian-ecommerce), licensed under **CC BY-NC-SA 4.0** (non-commercial use only). That license remains separate from the MIT license covering the project code.
+- **Sample Database:** Derived from the [Brazilian E-Commerce Public Dataset by Olist](https://www.kaggle.com/datasets/olistbr/brazilian-ecommerce), licensed under **CC BY-NC-SA 4.0** (non-commercial use only).
