@@ -212,7 +212,7 @@ flowchart TB
    ```
 4. **Open in your browser:** `http://localhost:8501`
 
-### 2. Optional Actions:
+### 2. Optional Actions
 - **Run all 178 tests:** `python -m pytest`
 - **Rebuild the database from raw CSVs:** place the 7 Olist CSV files in `data/raw/` and run `python -m src.build_db`
 - **Enable live Gemini AI briefs:** copy `.env.example` to `.env` and add `GEMINI_API_KEY` and `GEMINI_MODEL` from Google AI Studio (leave blank to use the built-in rule-based summary)
